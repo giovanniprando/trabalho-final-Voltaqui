@@ -37,7 +37,6 @@ Texto no botão verde é sempre azul escuro (8,9:1). Branco no verde não passa 
 O verde `#01D091` só aparece como texto sobre fundo escuro. Em fundo branco ou `#F8FAFC` ele dá 2,0:1, então texto e ícones usam `--cor-link` (`#007A55`, 5,1:1).
 
 ## Tipografia
-
 Montserrat 600/700 nos títulos, Inter 400/500/600 no texto. As fontes ficam no projeto (`public/fontes`, declaradas em `src/styles/fontes.css`), sem Google Fonts. Corpo 16px+, parágrafos até ~52 caracteres de largura (`ch`).
 
 Escala: título da abertura `clamp(2.5rem, 5.5vw, 4rem)`, título de seção `clamp(1.75rem, 3vw, 2.5rem)`, subtítulo 1.125rem, corpo 1rem, etiqueta 0.875rem.
