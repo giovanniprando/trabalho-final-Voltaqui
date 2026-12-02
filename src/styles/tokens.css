@@ -1,0 +1,266 @@
+:root {
+  color-scheme: light;
+
+  --azul-950: #0f172a;
+  --azul-800: #1e293b;
+  --cinza-600: #475569;
+  --cinza-500: #64748b;
+  --cinza-450: #8591a5;
+  --cinza-400: #94a3b8;
+  --cinza-300: #cbd5e1;
+  --cinza-200: #e2e8f0;
+  --cinza-100: #f1f5f9;
+  --cinza-50: #f8fafc;
+  --branco: #ffffff;
+
+  --verde-500: #01d091;
+  --verde-600: #00b37c;
+  --verde-700: #007a55;
+  --verde-50: #e6faf3;
+  --verde-100: #d3f5e8;
+  --cor-laranja: #fe8302;
+  --laranja-50: #fff7ed;
+  --laranja-700: #c2410c;
+  --vermelho-600: #dc2626;
+  --vermelho-700: #b91c1c;
+  --vermelho-50: #fef2f2;
+  --vermelho-200: #fecaca;
+
+  --cor-fundo: var(--cinza-50);
+  --cor-superficie: var(--branco);
+  --cor-fundo-sutil: var(--cinza-100);
+  --cor-texto: var(--azul-950);
+  --cor-texto-secundario: var(--cinza-600);
+  --cor-marca: var(--azul-950);
+  --cor-texto-sobre-marca: var(--branco);
+  --cor-titulo-sobre-marca: var(--cinza-200);
+  --cor-texto-sobre-marca-suave: var(--cinza-400);
+  --cor-destaque: var(--verde-500);
+  --cor-destaque-hover: var(--verde-600);
+  --cor-destaque-suave: var(--verde-50);
+  --cor-destaque-suave-hover: var(--verde-100);
+  --cor-link: var(--verde-700);
+
+  --cor-texto-sobre-destaque: var(--azul-950);
+  --cor-borda: var(--cinza-300);
+  --cor-borda-forte: var(--cinza-400);
+  --cor-borda-sobre-marca: var(--cinza-400);
+  --cor-ponto-sobre-marca: rgba(255, 255, 255, 0.06);
+  --cor-hover-sobre-marca: rgba(255, 255, 255, 0.08);
+  --cor-destaque-sobre-marca-fundo: rgba(1, 208, 145, 0.12);
+  --cor-destaque-sobre-marca-borda: rgba(1, 208, 145, 0.35);
+  --cor-fundo-modal: rgba(15, 23, 42, 0.55);
+  --cor-trilho: rgba(15, 23, 42, 0.08);
+
+  --cor-borda-campo: var(--cinza-450);
+  --cor-borda-campo-hover: var(--cinza-500);
+  --cor-placeholder: var(--cinza-500);
+  --cor-erro: var(--vermelho-600);
+  --cor-erro-fundo: var(--vermelho-50);
+  --cor-erro-borda: var(--vermelho-200);
+
+  --cor-divisoria: var(--cinza-200);
+  --cor-icone-apagado: var(--cinza-500);
+  --cor-texto-forte: var(--azul-800);
+  --cor-desativado-texto: var(--cinza-400);
+  --cor-desativado-fundo: var(--cinza-100);
+  --cor-texto-sobre-link: var(--branco);
+  --cor-perigo-cheio: var(--vermelho-600);
+  --cor-cabecalho-vidro: rgba(255, 255, 255, 0.92);
+
+  --tom-verde-texto: var(--verde-700);
+  --tom-verde-fundo: var(--verde-50);
+  --tom-laranja-texto: var(--laranja-700);
+  --tom-laranja-fundo: var(--laranja-50);
+  --tom-vermelho-texto: var(--vermelho-700);
+  --tom-vermelho-fundo: var(--vermelho-50);
+  --tom-neutro-texto: var(--cinza-600);
+  --tom-neutro-fundo: var(--cinza-100);
+
+  --status-disponivel-texto: var(--verde-700);
+  --status-disponivel-fundo: var(--verde-50);
+  --status-analise-texto: var(--laranja-700);
+  --status-analise-fundo: var(--laranja-50);
+  --status-devolvido-texto: var(--cinza-600);
+  --status-devolvido-fundo: var(--cinza-100);
+  --status-recusada-texto: var(--vermelho-700);
+  --status-recusada-fundo: var(--vermelho-50);
+
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-6: 24px;
+  --esp-8: 32px;
+  --esp-12: 48px;
+  --esp-16: 64px;
+  --esp-24: 96px;
+  --largura-conteudo: 1120px;
+
+  --raio-sm: 6px;
+  --raio-md: 8px;
+  --raio-lg: 12px;
+  --raio-full: 9999px;
+
+  --elevacao-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --elevacao-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --elevacao-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+  --anel-foco: 0 0 0 3px rgba(1, 208, 145, 0.45);
+  --anel-foco-erro: 0 0 0 3px rgba(220, 38, 38, 0.25);
+  --cat-eletronicos-fundo: #e0f2fe;
+  --cat-eletronicos-texto: #0369a1;
+  --cat-documentos-fundo: #ede9fe;
+  --cat-documentos-texto: #6d28d9;
+  --cat-roupas-fundo: #fce7f3;
+  --cat-roupas-texto: #be185d;
+  --cat-material-escolar-fundo: #fef3c7;
+  --cat-material-escolar-texto: #b45309;
+  --cat-garrafas-fundo: #ccfbf1;
+  --cat-garrafas-texto: #0f766e;
+  --cat-chaves-fundo: #ffedd5;
+  --cat-chaves-texto: #c2410c;
+  --cat-acessorios-fundo: #ffe4e6;
+  --cat-acessorios-texto: #be123c;
+  --cat-outros-fundo: #e2e8f0;
+  --cat-outros-texto: #334155;
+
+  --largura-app: 1600px;
+
+  --fonte-titulo: 'Montserrat', system-ui, sans-serif;
+  --fonte-texto: 'Inter', system-ui, sans-serif;
+}
+/* Tema escuro: ligado pelo botão TrocaTema (atributo data-tema no <html>).
+   Só na tela: na impressão (etiqueta, comprovante) o papel continua branco. */
+@media screen {
+  :root[data-tema='escuro'] {
+    color-scheme: dark;
+
+    --cor-fundo: #0b1120;
+    --cor-superficie: #131b2d;
+    --cor-fundo-sutil: #1c2539;
+    --cor-texto: #e5e9f0;
+    --cor-texto-secundario: #a6b1c2;
+    --cor-texto-forte: #e5e9f0;
+    --cor-marca: #13203b;
+    --cor-titulo-sobre-marca: #d5dce6;
+    --cor-texto-sobre-marca-suave: #a6b1c2;
+    --cor-destaque-suave: rgba(1, 208, 145, 0.14);
+    --cor-destaque-suave-hover: rgba(1, 208, 145, 0.22);
+    --cor-link: var(--verde-500);
+    --cor-texto-sobre-link: var(--azul-950);
+
+    --cor-borda: #2b3852;
+    --cor-borda-forte: #3d4a66;
+    --cor-divisoria: #243049;
+    --cor-borda-campo: #6b7891;
+    --cor-borda-campo-hover: #8a96ab;
+    --cor-placeholder: #8a96ab;
+    --cor-icone-apagado: #8a96ab;
+    --cor-desativado-texto: #6b7891;
+    --cor-desativado-fundo: #1a2335;
+    --cor-fundo-modal: rgba(0, 0, 0, 0.65);
+    --cor-trilho: rgba(255, 255, 255, 0.08);
+    --cor-cabecalho-vidro: rgba(11, 17, 32, 0.85);
+
+    --cor-erro: #f87171;
+    --cor-erro-fundo: rgba(248, 113, 113, 0.12);
+    --cor-erro-borda: rgba(248, 113, 113, 0.4);
+
+    --tom-verde-texto: #34d399;
+    --tom-verde-fundo: rgba(1, 208, 145, 0.14);
+    --tom-laranja-texto: #fdba74;
+    --tom-laranja-fundo: rgba(254, 131, 2, 0.14);
+    --tom-vermelho-texto: #fca5a5;
+    --tom-vermelho-fundo: rgba(248, 113, 113, 0.14);
+    --tom-neutro-texto: #cbd5e1;
+    --tom-neutro-fundo: #1f2a40;
+
+    --status-disponivel-texto: var(--tom-verde-texto);
+    --status-disponivel-fundo: var(--tom-verde-fundo);
+    --status-analise-texto: var(--tom-laranja-texto);
+    --status-analise-fundo: var(--tom-laranja-fundo);
+    --status-devolvido-texto: var(--tom-neutro-texto);
+    --status-devolvido-fundo: var(--tom-neutro-fundo);
+    --status-recusada-texto: var(--tom-vermelho-texto);
+    --status-recusada-fundo: var(--tom-vermelho-fundo);
+
+    --elevacao-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --elevacao-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --elevacao-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+
+    --cat-eletronicos-fundo: rgba(56, 189, 248, 0.16);
+    --cat-eletronicos-texto: #7dd3fc;
+    --cat-documentos-fundo: rgba(167, 139, 250, 0.16);
+    --cat-documentos-texto: #c4b5fd;
+    --cat-roupas-fundo: rgba(244, 114, 182, 0.16);
+    --cat-roupas-texto: #f9a8d4;
+    --cat-material-escolar-fundo: rgba(251, 191, 36, 0.16);
+    --cat-material-escolar-texto: #fcd34d;
+    --cat-garrafas-fundo: rgba(45, 212, 191, 0.16);
+    --cat-garrafas-texto: #5eead4;
+    --cat-chaves-fundo: rgba(251, 146, 60, 0.16);
+    --cat-chaves-texto: #fdba74;
+    --cat-acessorios-fundo: rgba(251, 113, 133, 0.16);
+    --cat-acessorios-texto: #fda4af;
+    --cat-outros-fundo: rgba(148, 163, 184, 0.18);
+    --cat-outros-texto: #cbd5e1;
+  }
+
+  :root[data-tema='escuro'] .logo-clara,
+  :root:not([data-tema='escuro']) .logo-escura {
+    display: none;
+  }
+}
+
+@media print {
+  .logo-escura {
+    display: none;
+    /* Tons usados direto nos arquivos de cada tela (bordas, fundos de status, textos) */
+    --azul-800: #cbd5e1;
+    --cinza-100: #273449;
+    --cinza-200: #334155;
+    --cinza-600: #94a3b8;
+    --verde-50: rgba(1, 208, 145, 0.14);
+    --verde-700: #34d399;
+    --laranja-50: rgba(254, 131, 2, 0.14);
+    --laranja-700: #fb923c;
+    --vermelho-50: rgba(220, 38, 38, 0.16);
+    --vermelho-700: #f87171;
+
+    --cor-fundo: #0b1120;
+    --cor-superficie: #111a2e;
+    --cor-fundo-sutil: #1e293b;
+    --cor-texto: #e2e8f0;
+    --cor-texto-secundario: #94a3b8;
+    --cor-marca: #070c18;
+    --cor-titulo-sobre-marca: #e2e8f0;
+    --cor-destaque-suave: rgba(1, 208, 145, 0.14);
+    --cor-link: var(--verde-500);
+
+    --cor-borda: #334155;
+    --cor-borda-forte: #475569;
+    --cor-borda-sobre-marca: #475569;
+    --cor-fundo-modal: rgba(0, 0, 0, 0.65);
+    --cor-trilho: rgba(255, 255, 255, 0.08);
+
+    --cor-borda-campo: #64748b;
+    --cor-borda-campo-hover: #94a3b8;
+    --cor-placeholder: #8591a5;
+    --cor-erro: #f87171;
+    --cor-erro-fundo: rgba(220, 38, 38, 0.16);
+    --cor-erro-borda: #7f1d1d;
+
+    --status-recusada-texto: #f87171;
+
+    --elevacao-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --elevacao-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --elevacao-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Logo com letras escuras vira a versão com letras claras.
+     shortcut: troca via CSS "content", funciona no Chrome, Edge e Safari; se um navegador não suportar, fica a logo normal. */
+  :root[data-tema='escuro'] img[src='/img/logo-horizontal.svg'] {
+    content: url('/img/logo-horizontal-escura.svg');
+  }
+}

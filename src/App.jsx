@@ -1,71 +1,82 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
-import { Header } from './components/Header'
+import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router'
+import { LayoutApp } from './components/LayoutApp'
 import { RotaProtegida } from './components/RotaProtegida'
+import { TrocaTema } from './components/TrocaTema'
 import { PERFIS } from './data/usuarios'
-import Achados from './pages/Achados'
-import CadastroAchado from './pages/CadastroAchado'
-import DetalheAchado from './pages/DetalheAchado'
+import CriarConta from './pages/CriarConta'
 import Login from './pages/Login'
-import PainelSecretaria from './pages/PainelSecretaria'
-import SolicitarDevolucao from './pages/SolicitarDevolucao'
+import NaoEncontrada from './pages/NaoEncontrada'
+import Termos from './pages/Termos'
+
+const Home = lazy(() => import('./pages/Home'))
+
+const aluno = () => import('./pages/aluno')
+const secretaria = () => import('./pages/secretaria')
+
+function pagina(grupo, nome) {
+  return lazy(() => grupo().then((modulo) => ({ default: modulo[nome] })))
+}
+
+const BuscarAchados = pagina(aluno, 'BuscarAchados')
+const DetalheAchado = pagina(aluno, 'DetalheAchado')
+const SolicitarDevolucao = pagina(aluno, 'SolicitarDevolucao')
+const MinhasSolicitacoes = pagina(aluno, 'MinhasSolicitacoes')
+
+const Painel = pagina(secretaria, 'Painel')
+const AchadosSecretaria = pagina(secretaria, 'Achados')
+const FormularioAchado = pagina(secretaria, 'FormularioAchado')
+const Solicitacoes = pagina(secretaria, 'Solicitacoes')
+const Etiqueta = pagina(secretaria, 'Etiqueta')
+const Comprovante = pagina(secretaria, 'Comprovante')
+
+function Carregando() {
+  return <output className="carregando">Carregando...</output>
+}
 
 export default function App() {
   return (
-    <>
-      <Header />
-      <main className="conteudo">
-        <Routes>
-          <Route path="/" element={<Login />} />
+    <Suspense fallback={<Carregando />}>
+      {/* Um botão só, fixo no canto superior direito de todas as telas */}
+      <TrocaTema />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login key="aluno" perfil={PERFIS.ALUNO} />} />
+        <Route path="/login/secretaria" element={<Login key="secretaria" perfil={PERFIS.SECRETARIA} />} />
+        <Route path="/criar-conta" element={<CriarConta />} />
+        <Route path="/termos" element={<Termos />} />
 
-          {/* Aluno e secretaria */}
-          <Route
-            path="/achados"
-            element={<RotaProtegida><Achados /></RotaProtegida>}
-          />
-          <Route
-            path="/achados/:id"
-            element={<RotaProtegida><DetalheAchado /></RotaProtegida>}
-          />
+        <Route
+          element={
+            <RotaProtegida perfil={PERFIS.ALUNO}>
+              <LayoutApp />
+            </RotaProtegida>
+          }
+        >
+          <Route path="/achados" element={<BuscarAchados />} />
+          <Route path="/achados/:id" element={<DetalheAchado />} />
+          <Route path="/achados/:id/solicitar" element={<SolicitarDevolucao />} />
+          <Route path="/minhas-solicitacoes" element={<MinhasSolicitacoes />} />
+        </Route>
 
-          {/* Só aluno */}
-          <Route
-            path="/achados/:id/solicitar"
-            element={
-              <RotaProtegida perfil={PERFIS.ALUNO}>
-                <SolicitarDevolucao />
-              </RotaProtegida>
-            }
-          />
+        <Route
+          element={
+            <RotaProtegida perfil={PERFIS.SECRETARIA}>
+              <LayoutApp />
+            </RotaProtegida>
+          }
+        >
+          <Route path="/secretaria" element={<Painel />} />
+          <Route path="/secretaria/achados" element={<AchadosSecretaria />} />
+          <Route path="/secretaria/novo" element={<FormularioAchado />} />
+          <Route path="/secretaria/editar/:id" element={<FormularioAchado />} />
+          <Route path="/secretaria/solicitacoes" element={<Solicitacoes />} />
+          <Route path="/secretaria/etiqueta/:id" element={<Etiqueta />} />
+          <Route path="/secretaria/comprovante/:id" element={<Comprovante />} />
+        </Route>
 
-          {/* Só secretaria */}
-          <Route
-            path="/secretaria"
-            element={
-              <RotaProtegida perfil={PERFIS.SECRETARIA}>
-                <PainelSecretaria />
-              </RotaProtegida>
-            }
-          />
-          <Route
-            path="/secretaria/novo"
-            element={
-              <RotaProtegida perfil={PERFIS.SECRETARIA}>
-                <CadastroAchado />
-              </RotaProtegida>
-            }
-          />
-          <Route
-            path="/secretaria/editar/:id"
-            element={
-              <RotaProtegida perfil={PERFIS.SECRETARIA}>
-                <CadastroAchado />
-              </RotaProtegida>
-            }
-          />
-
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </main>
-    </>
+        <Route path="*" element={<NaoEncontrada />} />
+      </Routes>
+    </Suspense>
   )
 }

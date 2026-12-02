@@ -1,11 +1,16 @@
-// Toda leitura e gravação no localStorage passa por aqui.
-// Nenhum outro arquivo deve usar localStorage diretamente.
+import { ACHADOS_EXEMPLO, SOLICITACOES_EXEMPLO } from '../data/exemplos'
 
 const CHAVES = {
   achados: 'voltaqui:achados',
   solicitacoes: 'voltaqui:solicitacoes',
+  contas: 'voltaqui:contas',
+  ultimoNumero: 'voltaqui:ultimoNumero',
   sessao: 'voltaqui:sessao',
+  leituras: 'voltaqui:notificacoesLidas',
+  tema: 'voltaqui:tema',
 }
+
+export const CHAVES_DE_DADOS = [CHAVES.achados, CHAVES.solicitacoes, CHAVES.leituras]
 
 export const STATUS_ACHADO = {
   DISPONIVEL: 'disponivel',
@@ -19,19 +24,34 @@ export const STATUS_SOLICITACAO = {
   RECUSADA: 'recusada',
 }
 
-// ---------- utilitários internos ----------
+export class ArmazenamentoCheio extends Error {
+  constructor() {
+    super('O armazenamento do navegador está cheio.')
+    this.name = 'ArmazenamentoCheio'
+  }
+}
 
-function ler(chave, padrao) {
+function ler(chave, padrao, area = localStorage) {
   try {
-    const valor = localStorage.getItem(chave)
-    return valor ? JSON.parse(valor) : padrao
+    const valor = area.getItem(chave)
+    return valor === null ? padrao : JSON.parse(valor)
   } catch {
     return padrao
   }
 }
 
-function gravar(chave, valor) {
-  localStorage.setItem(chave, JSON.stringify(valor))
+function gravar(chave, valor, area = localStorage) {
+  try {
+    area.setItem(chave, JSON.stringify(valor))
+  } catch (erro) {
+    if (erro.name === 'QuotaExceededError') throw new ArmazenamentoCheio()
+    throw erro
+  }
+}
+
+function lista(chave) {
+  const valor = ler(chave, [])
+  return Array.isArray(valor) ? valor : []
 }
 
 function gerarId() {
@@ -42,40 +62,48 @@ function agora() {
   return new Date().toISOString()
 }
 
-// ---------- achados ----------
+const ULTIMO_NUMERO_EXEMPLO = Math.max(...ACHADOS_EXEMPLO.map((a) => a.numero))
 
-/**
- * Formato de um achado:
- * {
- *   id: string,
- *   categoria: string,       // id de src/data/categorias.js
- *   descricao: string,       // texto público
- *   detalheOculto: string,   // só a secretaria vê; usado para conferir o dono
- *   local: string,           // id de src/data/locais.js
- *   dataEncontrado: string,  // 'AAAA-MM-DD'
- *   status: 'disponivel' | 'em_analise' | 'devolvido',
- *   criadoEm: string,        // ISO
- *   atualizadoEm: string,    // ISO
- * }
- */
-
-export function listarAchados() {
-  return ler(CHAVES.achados, [])
+function chaveValida(chave) {
+  return Array.isArray(ler(chave, null))
 }
 
-export function buscarAchado(id) {
-  return listarAchados().find((achado) => achado.id === id) ?? null
+export function inicializarDados() {
+  if (!chaveValida(CHAVES.achados)) {
+    gravar(CHAVES.achados, ACHADOS_EXEMPLO)
+    gravar(CHAVES.ultimoNumero, Math.max(ULTIMO_NUMERO_EXEMPLO, Number(ler(CHAVES.ultimoNumero, 0)) || 0))
+  }
+  if (!chaveValida(CHAVES.solicitacoes)) gravar(CHAVES.solicitacoes, SOLICITACOES_EXEMPLO)
+  if (!chaveValida(CHAVES.contas)) gravar(CHAVES.contas, [])
+}
+
+export function restaurarExemplos() {
+  gravar(CHAVES.achados, ACHADOS_EXEMPLO)
+  gravar(CHAVES.solicitacoes, SOLICITACOES_EXEMPLO)
+  gravar(CHAVES.leituras, {})
+  return true
+}
+
+export function listarAchados() {
+  return lista(CHAVES.achados)
 }
 
 export function criarAchado(dados) {
+  const achados = listarAchados()
+
+  const maiorNaLista = achados.reduce((maior, a) => Math.max(maior, a.numero ?? 0), 0)
+  const numero = Math.max(maiorNaLista, Number(ler(CHAVES.ultimoNumero, 0)) || 0) + 1
+
   const achado = {
     ...dados,
     id: gerarId(),
+    numero,
     status: STATUS_ACHADO.DISPONIVEL,
     criadoEm: agora(),
     atualizadoEm: agora(),
   }
-  gravar(CHAVES.achados, [...listarAchados(), achado])
+  gravar(CHAVES.achados, [...achados, achado])
+  gravar(CHAVES.ultimoNumero, numero)
   return achado
 }
 
@@ -86,7 +114,7 @@ export function atualizarAchado(id, alteracoes) {
     atualizado = { ...achado, ...alteracoes, id, atualizadoEm: agora() }
     return atualizado
   })
-  gravar(CHAVES.achados, achados)
+  if (atualizado) gravar(CHAVES.achados, achados)
   return atualizado
 }
 
@@ -99,33 +127,30 @@ export function excluirAchado(id) {
     CHAVES.solicitacoes,
     listarSolicitacoes().filter((s) => s.achadoId !== id),
   )
+  return true
 }
-
-// ---------- solicitações de devolução ----------
-
-/**
- * Formato de uma solicitação:
- * {
- *   id: string,
- *   achadoId: string,
- *   alunoId: string,
- *   alunoNome: string,
- *   descricaoDono: string,   // o aluno descreve o detalhe oculto
- *   status: 'pendente' | 'aprovada' | 'recusada',
- *   criadaEm: string,        // ISO
- *   analisadaEm: string | null,
- * }
- */
 
 export function listarSolicitacoes() {
-  return ler(CHAVES.solicitacoes, [])
+  return lista(CHAVES.solicitacoes)
 }
 
-export function listarSolicitacoesDoAchado(achadoId) {
+function solicitacoesDoAchado(achadoId) {
   return listarSolicitacoes().filter((s) => s.achadoId === achadoId)
 }
 
+export function motivoParaNaoPedir(achado, solicitacoes, alunoId) {
+  if (!achado) return 'inexistente'
+  if (achado.status === STATUS_ACHADO.DEVOLVIDO) return 'devolvido'
+  const doAchado = solicitacoes.filter((s) => s.achadoId === achado.id)
+  if (doAchado.some((s) => s.alunoId === alunoId)) return 'ja-pediu'
+  if (doAchado.some((s) => s.status === STATUS_SOLICITACAO.APROVADA)) return 'reservado'
+  return null
+}
+
 export function criarSolicitacao({ achadoId, alunoId, alunoNome, descricaoDono }) {
+  const achado = listarAchados().find((a) => a.id === achadoId)
+  if (motivoParaNaoPedir(achado, listarSolicitacoes(), alunoId)) return null
+
   const solicitacao = {
     id: gerarId(),
     achadoId,
@@ -141,55 +166,98 @@ export function criarSolicitacao({ achadoId, alunoId, alunoNome, descricaoDono }
   return solicitacao
 }
 
-function atualizarSolicitacao(id, alteracoes) {
-  let atualizada = null
-  const solicitacoes = listarSolicitacoes().map((s) => {
-    if (s.id !== id) return s
-    atualizada = { ...s, ...alteracoes, id }
-    return atualizada
-  })
+function atualizarSolicitacoes(mudar) {
+  const solicitacoes = listarSolicitacoes().map((s) => mudar(s) ?? s)
   gravar(CHAVES.solicitacoes, solicitacoes)
-  return atualizada
+  return solicitacoes
 }
 
 export function aprovarSolicitacao(id) {
-  return atualizarSolicitacao(id, {
-    status: STATUS_SOLICITACAO.APROVADA,
-    analisadaEm: agora(),
+  const pedido = listarSolicitacoes().find((s) => s.id === id)
+  if (!pedido || pedido.status !== STATUS_SOLICITACAO.PENDENTE) return null
+  const doAchado = solicitacoesDoAchado(pedido.achadoId)
+  if (doAchado.some((s) => s.status === STATUS_SOLICITACAO.APROVADA)) return null
+
+  const momento = agora()
+  const solicitacoes = atualizarSolicitacoes((s) => {
+    if (s.id === id) return { ...s, status: STATUS_SOLICITACAO.APROVADA, analisadaEm: momento }
+    if (s.achadoId === pedido.achadoId && s.status === STATUS_SOLICITACAO.PENDENTE) {
+      return { ...s, status: STATUS_SOLICITACAO.RECUSADA, analisadaEm: momento, motivo: 'outro-aprovado' }
+    }
+    return null
   })
+  return solicitacoes.find((s) => s.id === id)
 }
 
 export function recusarSolicitacao(id) {
-  const recusada = atualizarSolicitacao(id, {
-    status: STATUS_SOLICITACAO.RECUSADA,
-    analisadaEm: agora(),
-  })
-  if (!recusada) return null
+  const pedido = listarSolicitacoes().find((s) => s.id === id)
+  if (!pedido || pedido.status !== STATUS_SOLICITACAO.PENDENTE) return null
 
-  // Sem outra solicitação pendente, o achado volta a ficar disponível.
-  const aindaPendente = listarSolicitacoesDoAchado(recusada.achadoId).some(
-    (s) => s.status === STATUS_SOLICITACAO.PENDENTE,
+  const solicitacoes = atualizarSolicitacoes((s) =>
+    s.id === id ? { ...s, status: STATUS_SOLICITACAO.RECUSADA, analisadaEm: agora() } : null,
   )
-  if (!aindaPendente) {
-    atualizarAchado(recusada.achadoId, { status: STATUS_ACHADO.DISPONIVEL })
+
+  const aindaEmAnalise = solicitacoes.some(
+    (s) =>
+      s.achadoId === pedido.achadoId &&
+      (s.status === STATUS_SOLICITACAO.PENDENTE || s.status === STATUS_SOLICITACAO.APROVADA),
+  )
+  if (!aindaEmAnalise) {
+    atualizarAchado(pedido.achadoId, { status: STATUS_ACHADO.DISPONIVEL })
   }
-  return recusada
+  return solicitacoes.find((s) => s.id === id)
 }
 
 export function marcarDevolvido(achadoId) {
-  return atualizarAchado(achadoId, { status: STATUS_ACHADO.DEVOLVIDO })
+  const aprovado = solicitacoesDoAchado(achadoId).some((s) => s.status === STATUS_SOLICITACAO.APROVADA)
+  if (!aprovado) return null
+  return atualizarAchado(achadoId, { status: STATUS_ACHADO.DEVOLVIDO, devolvidoEm: agora() })
 }
 
-// ---------- sessão (login simulado) ----------
+export function listarContas() {
+  return lista(CHAVES.contas)
+}
+
+export function criarConta(dados) {
+  const conta = { ...dados, id: gerarId(), criadaEm: agora() }
+  gravar(CHAVES.contas, [...listarContas(), conta])
+  return conta
+}
 
 export function lerSessao() {
-  return ler(CHAVES.sessao, null)
+  const sessao = ler(CHAVES.sessao, null, sessionStorage)
+  return sessao && typeof sessao === 'object' && sessao.id ? sessao : null
 }
 
 export function salvarSessao(usuario) {
-  gravar(CHAVES.sessao, usuario)
+  gravar(CHAVES.sessao, usuario, sessionStorage)
 }
 
 export function limparSessao() {
-  localStorage.removeItem(CHAVES.sessao)
+  sessionStorage.removeItem(CHAVES.sessao)
+}
+
+export function lerUltimaLeitura(usuarioId) {
+  return ler(CHAVES.leituras, {})[usuarioId] ?? null
+}
+
+export function marcarNotificacoesLidas(usuarioId) {
+  const leituras = ler(CHAVES.leituras, {})
+  gravar(CHAVES.leituras, { ...leituras, [usuarioId]: agora() })
+}
+
+// ---------- tema (claro ou escuro) ----------
+
+// Devolve 'claro', 'escuro' ou null (a pessoa ainda não escolheu).
+export function lerTema() {
+  const tema = ler(CHAVES.tema, null)
+  return tema === 'claro' || tema === 'escuro' ? tema : null
+}
+
+export function salvarTema(tema) {
+  try {
+    gravar(CHAVES.tema, tema)
+  } catch {
+  }
+  gravar(CHAVES.tema, tema)
 }
