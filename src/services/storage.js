@@ -258,6 +258,6 @@ export function salvarTema(tema) {
   try {
     gravar(CHAVES.tema, tema)
   } catch {
+    // O tema continua aplicado nesta aba mesmo se não puder ser salvo.
   }
-  gravar(CHAVES.tema, tema)
 }
