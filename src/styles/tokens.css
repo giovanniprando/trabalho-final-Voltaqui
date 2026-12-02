@@ -130,7 +130,7 @@
   --fonte-titulo: 'Montserrat', system-ui, sans-serif;
   --fonte-texto: 'Inter', system-ui, sans-serif;
 }
-/* Tema escuro: ligado pelo botão TrocaTema (atributo data-tema no <html>).
+/* Tema escuro: controlado pelo TemaProvider (atributo data-tema no <html>).
    Só na tela: na impressão (etiqueta, comprovante) o papel continua branco. */
 @media screen {
   :root[data-tema='escuro'] {
