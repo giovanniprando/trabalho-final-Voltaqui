@@ -240,7 +240,7 @@ export function limparSessao() {
 }
 
 export function lerUltimaLeitura(usuarioId) {
-  return ler(CHAVES.leituras, {})[usuarioId] ?? null
+  return ler(CHAVES.leituras, {})?.[usuarioId] ?? null
 }
 
 export function marcarNotificacoesLidas(usuarioId) {
