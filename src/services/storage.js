@@ -209,6 +209,8 @@ export function recusarSolicitacao(id) {
 }
 
 export function marcarDevolvido(achadoId) {
+  const achado = listarAchados().find((a) => a.id === achadoId)
+  if (!achado || achado.status === STATUS_ACHADO.DEVOLVIDO) return null
   const aprovado = solicitacoesDoAchado(achadoId).some((s) => s.status === STATUS_SOLICITACAO.APROVADA)
   if (!aprovado) return null
   return atualizarAchado(achadoId, { status: STATUS_ACHADO.DEVOLVIDO, devolvidoEm: agora() })
