@@ -81,6 +81,8 @@ export function restaurarExemplos() {
   gravar(CHAVES.achados, ACHADOS_EXEMPLO)
   gravar(CHAVES.solicitacoes, SOLICITACOES_EXEMPLO)
   gravar(CHAVES.leituras, {})
+  gravar(CHAVES.contas, [])
+  gravar(CHAVES.ultimoNumero, ULTIMO_NUMERO_EXEMPLO)
   return true
 }
 

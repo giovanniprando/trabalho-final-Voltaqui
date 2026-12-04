@@ -90,7 +90,7 @@ A senha de todas é `123456`. Na tela de login também tem um botão **"Contas d
 | Aluno | ana@aluno.senai.br |
 | Aluno | bruno@aluno.senai.br |
 
-O sistema já começa com alguns achados e pedidos de exemplo. Se quiser voltar ao começo, use o botão **"Restaurar dados de exemplo"** no fim do painel da secretaria.
+O sistema já começa com alguns achados e pedidos de exemplo. Se quiser voltar ao começo, use o botão **"Restaurar dados de exemplo"** no fim do painel da secretaria: ele volta tudo ao original (achados, pedidos, contas de aluno criadas, notificações e numeração).
 
 Dica para apresentar: abra a secretaria numa aba e o aluno em outra. O que muda em uma aparece na outra.
 
