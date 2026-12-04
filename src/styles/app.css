@@ -384,19 +384,6 @@ button.lateral-sair {
   }
 }
 
-@media (max-width: 560px) {
-  .abas {
-    gap: var(--esp-4);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .abas .aba {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-}
-
 .app {
   grid-template-columns: 260px minmax(0, 1fr);
 }
@@ -409,12 +396,6 @@ button.lateral-sair {
 
 .tabela-rolagem {
   position: relative;
-}
-
-@media (max-width: 560px) {
-  .lateral-menu a {
-    white-space: normal;
-  }
 }
 
 .painel-rodape {
