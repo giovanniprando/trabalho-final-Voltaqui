@@ -94,14 +94,20 @@
   box-shadow: var(--anel-foco);
 }
 .achado-card-imagem {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
+  min-height: 0;
+  overflow: hidden;
   color: var(--cor-icone-apagado);
   background: var(--cor-fundo-sutil);
 }
 
+/* a foto ocupa a moldura sem esticar o card, seja vertical ou horizontal */
 .achado-card-imagem img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
