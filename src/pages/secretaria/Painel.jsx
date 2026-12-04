@@ -33,7 +33,7 @@ export default function Painel() {
 
   function restaurar() {
     setConfirmarRestauro(false)
-    if (restaurarExemplos()) avisar('Dados de exemplo restaurados.')
+    if (restaurarExemplos()) avisar('Tudo voltou a ser como veio.')
   }
 
   const contar = (status) => achados.filter((a) => a.status === status).length
@@ -203,9 +203,10 @@ export default function Painel() {
           onConfirmar={restaurar}
           onFechar={() => setConfirmarRestauro(false)}
         >
-          Os achados e as solicitações voltam a ser os 7 achados e os 4 pedidos de exemplo. Tudo o
-          que foi cadastrado, editado ou excluído depois disso se perde. As contas de aluno criadas
-          e o seu login continuam. Os próximos números de achado seguem a contagem, sem repetir.
+          Tudo volta a ser como veio: os 7 achados e os 4 pedidos de exemplo, sem nenhuma adição.
+          Os achados cadastrados, editados ou excluídos, as contas de aluno criadas e as
+          notificações lidas se perdem, e a numeração dos achados recomeça. Só as contas de
+          demonstração continuam.
         </Modal>
       )}
     </>
