@@ -23,7 +23,7 @@ export default function NaoEncontrada() {
       <div className="nao-encontrada-etiqueta" aria-hidden="true">
         <span className="nao-encontrada-furo" />
         <span className="nao-encontrada-rotulo">Achado</span>
-        <span className="nao-encontrada-numero">Nº 0404</span>
+        <span className="nao-encontrada-numero">Nº 404</span>
         <span className="nao-encontrada-local">Local: desconhecido</span>
       </div>
 

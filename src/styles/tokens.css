@@ -130,8 +130,7 @@
   --fonte-titulo: 'Montserrat', system-ui, sans-serif;
   --fonte-texto: 'Inter', system-ui, sans-serif;
 }
-/* Tema escuro: controlado pelo TemaProvider (atributo data-tema no <html>).
-   Só na tela: na impressão (etiqueta, comprovante) o papel continua branco. */
+/* Tema escuro só na tela: na impressão o papel continua branco. */
 @media screen {
   :root[data-tema='escuro'] {
     color-scheme: dark;
@@ -258,8 +257,7 @@
     --elevacao-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
   }
 
-  /* Logo com letras escuras vira a versão com letras claras.
-     shortcut: troca via CSS "content", funciona no Chrome, Edge e Safari; se um navegador não suportar, fica a logo normal. */
+  /* No modo escuro troca a logo pela versão com letras claras. */
   :root[data-tema='escuro'] img[src='/img/logo-horizontal.svg'] {
     content: url('/img/logo-horizontal-escura.svg');
   }

@@ -109,7 +109,7 @@ function Formulario({ id }) {
   }
 
   return (
-    <>
+    <div className="pagina-formulario-achado">
       <Link className="link link-voltar" to="/secretaria/achados">
         <Icone nome="voltar" tamanho={16} />
         Voltar para achados
@@ -213,6 +213,6 @@ function Formulario({ id }) {
           </button>
         </div>
       </form>
-    </>
+    </div>
   )
 }
