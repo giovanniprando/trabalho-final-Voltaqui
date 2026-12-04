@@ -226,8 +226,8 @@ Próximo passo para uso real: um servidor com banco de dados e login de verdade 
 
 ## Equipe
 
-- [Giovanni Sacco Prando] (https://github.com/giovanniprando)
-- Danilo Gomes Silva (https://github.com/DGSbr)
-- Renan Alves Ferreira Silva (https://github.com/RenanAlvesFS)
+- [Giovanni Sacco Prando](https://github.com/giovanniprando)
+- [Danilo Gomes Silva](https://github.com/DGSbr)
+- [Renan Alves Ferreira Silva](https://github.com/RenanAlvesFS)
 
 Orientação: prof. Johnny Braga de Oliveira, SENAI.
