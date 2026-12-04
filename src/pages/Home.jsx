@@ -115,7 +115,6 @@ export default function Home() {
             </motion.div>
             <EtiquetaAbertura />
           </div>
-          <p className="hero-dica" aria-hidden="true">Dê um tapa na etiqueta</p>
         </section>
 
         <section id="problema" className="secao problema" aria-labelledby="problema-titulo">
