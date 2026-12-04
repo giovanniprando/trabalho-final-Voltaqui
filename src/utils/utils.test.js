@@ -1,5 +1,13 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { dataLocal, diasDesde, formatarData, hojeISO, protocoloDevolucao } from './datas'
+import {
+  anosDesde,
+  dataLocal,
+  diasDesde,
+  diasLetivosDesde,
+  formatarData,
+  hojeISO,
+  protocoloDevolucao,
+} from './datas'
 import { normalizar } from './formatar'
 import { problemaNaFoto } from './imagem'
 import { ordenarAchados } from './ordenar'
@@ -33,6 +41,18 @@ describe('datas (fuso de São Paulo)', () => {
     expect(diasDesde('2026-11-25', hoje)).toBe(0)
     expect(diasDesde('2026-11-24', hoje)).toBe(1)
     expect(diasDesde('2026-10-21', hoje)).toBe(35)
+  })
+
+  test('dias letivos pulam fim de semana e feriado', () => {
+    const sexta = dataLocal('2026-11-20')
+    expect(diasLetivosDesde('2026-11-13', [], sexta)).toBe(5)
+    expect(diasLetivosDesde('2026-11-13', ['2026-11-20'], sexta)).toBe(4)
+    expect(diasLetivosDesde('2026-11-20', [], sexta)).toBe(0)
+  })
+
+  test('anos que o achado atravessou', () => {
+    expect(anosDesde('2025-12-20', dataLocal('2026-01-05'))).toEqual([2025, 2026])
+    expect(anosDesde('2026-03-01', dataLocal('2026-11-25'))).toEqual([2026])
   })
 })
 

@@ -549,6 +549,11 @@ button.lateral-sair {
   white-space: nowrap;
 }
 
+.dias-letivos {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
 .dias-tom-recente {
   color: var(--tom-verde-texto);
 }
