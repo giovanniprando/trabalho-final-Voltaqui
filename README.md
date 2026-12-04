@@ -128,8 +128,6 @@ src/
 └── utils/        validações, datas, formatação, semelhança, parecidos, ordenação, foto e testes
 
 public/fontes/    Inter e Montserrat salvas no projeto (sem Google Fonts)
-prototipo/        as telas feitas primeiro em HTML e CSS, antes do React
-docs/             relatório da revisão e registro das correções
 ```
 
 ### Como os dados ficam salvos
@@ -205,7 +203,6 @@ Todos rodados no Chrome em 1440 px e em 390 px, no fuso de São Paulo.
 | Etiqueta com as animações do Windows desligadas | Fica parada, mas voa ao clicar | Voou ao clicar | Sim |
 | Modo escuro | Ligar no botão de lua, recarregar a página | Continua escuro; axe sem erros em 13 páginas no escuro | Sim |
 | Imprimir a etiqueta no modo escuro | Sai clara no papel | Fundo branco e logo azul | Sim |
-| Celular de verdade: login, busca, pedido e painel | Funciona sem travar | _a fazer pela equipe_ | |
 
 Lighthouse na versão de produção (`npm run build && npm run preview`), homepage, login e criar conta: **Desempenho 100, Acessibilidade 100, Boas práticas 100, SEO 100**.
 
@@ -225,12 +222,12 @@ Próximo passo para uso real: um servidor com banco de dados e login de verdade 
 
 - **Branches:** `main` (versão estável), `develop` (integração) e branches de trabalho, por integrante ou por tarefa (por exemplo `giovanni` e `visual-achados`). Tudo entra na `develop` por Pull Request.
 - **Kanban:** GitHub Projects com as colunas A fazer, Em andamento, Em revisão e Concluído.
-- **Fluxo:** as telas do sistema foram feitas primeiro no Figma, depois em HTML e CSS (`prototipo/`) e por fim em React. A homepage foi desenhada direto em HTML e CSS.
+- **Fluxo:** as telas do sistema foram feitas primeiro no Figma, depois em HTML e CSS e por fim em React. A homepage foi desenhada direto em HTML e CSS.
 
 ## Equipe
 
-- [Giovanni Sacco Prando] (https://github.com/giovanniprando)
-- Danilo Gomes Silva (https://github.com/DGSbr)
-- Renan Alves Ferreira Silva (https://github.com/RenanAlvesFS)
+- [Giovanni Sacco Prando](https://github.com/giovanniprando)
+- [Danilo Gomes Silva](https://github.com/DGSbr)
+- [Renan Alves Ferreira Silva](https://github.com/RenanAlvesFS)
 
 Orientação: prof. Johnny Braga de Oliveira, SENAI.
