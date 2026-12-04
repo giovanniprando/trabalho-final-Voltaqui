@@ -282,20 +282,6 @@ html {
   z-index: 1;
 }
 
-.hero-dica {
-  position: absolute;
-  right: var(--esp-6);
-  bottom: var(--esp-4);
-  font-size: 0.8125rem;
-  color: var(--cor-texto-sobre-marca-suave);
-  opacity: 0;
-  transition: opacity 0.4s 1.2s;
-}
-
-.hero.fisica-ativa .hero-dica {
-  opacity: 1;
-}
-
 @media (max-width: 768px) {
   .hero-grade {
     grid-template-columns: 1fr;
