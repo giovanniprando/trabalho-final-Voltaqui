@@ -8,7 +8,7 @@ Com o voltAqui, a secretaria cadastra o que foi encontrado, o aluno procura pelo
 
 Este é o nosso projeto final do 2º semestre do curso de Desenvolvimento de Sistemas do SENAI.
 
-- **Site:** _em breve_
+- **Site:** https://trabalho-final-voltaqui.vercel.app
 - **Protótipo no Figma:** [Voltaqui: Design System e Telas](https://www.figma.com/design/9VvQYqwe6htzgoCILIAoR3/Voltaqui-%E2%80%94-Design-System-e-Telas)
 
 ## Para quem é
