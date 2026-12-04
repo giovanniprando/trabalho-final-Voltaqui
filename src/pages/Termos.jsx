@@ -49,7 +49,8 @@ export default function Termos() {
         </ul>
         <p>
           Nesta demonstração, tudo fica salvo apenas no seu navegador (localStorage). Nada é
-          enviado para servidores. Se você limpar os dados do navegador, as contas e os pedidos
+          enviado para servidores. O único acesso externo é à BrasilAPI, que só busca a lista
+          de feriados nacionais e não recebe nenhum dado seu. Se você limpar os dados do navegador, as contas e os pedidos
           somem.
         </p>
         <p>
