@@ -175,6 +175,11 @@
   .filtros-painel {
     grid-template-columns: 1fr;
   }
+
+  /* imagem mais baixa para caber mais de um achado por tela */
+  .achado-card-imagem {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
