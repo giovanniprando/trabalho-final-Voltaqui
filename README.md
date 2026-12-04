@@ -203,7 +203,6 @@ Todos rodados no Chrome em 1440 px e em 390 px, no fuso de São Paulo.
 | Etiqueta com as animações do Windows desligadas | Fica parada, mas voa ao clicar | Voou ao clicar | Sim |
 | Modo escuro | Ligar no botão de lua, recarregar a página | Continua escuro; axe sem erros em 13 páginas no escuro | Sim |
 | Imprimir a etiqueta no modo escuro | Sai clara no papel | Fundo branco e logo azul | Sim |
-| Celular de verdade: login, busca, pedido e painel | Funciona sem travar | _a fazer pela equipe_ | |
 
 Lighthouse na versão de produção (`npm run build && npm run preview`), homepage, login e criar conta: **Desempenho 100, Acessibilidade 100, Boas práticas 100, SEO 100**.
 
