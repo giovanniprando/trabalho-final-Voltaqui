@@ -52,6 +52,7 @@ Cada achado ganha um número (tipo Nº 0158) e uma etiqueta para imprimir e pren
 - Vite
 - HTML e CSS puro, sem framework de CSS
 - localStorage para salvar os dados
+- [BrasilAPI](https://brasilapi.com.br) (gratuita, sem chave) para os feriados nacionais, usados na contagem de dias letivos que um achado está na secretaria. Se a API não responder, o app conta só os fins de semana e continua funcionando.
 - Matter.js para a etiqueta que balança na tela de login
 - Motion para as animações da página inicial
 - Vitest e Oxlint para testes e para conferir o código
@@ -103,7 +104,7 @@ src/
 ├── hooks/        hooks próprios
 ├── lib/          física da etiqueta (Matter.js)
 ├── pages/        telas públicas, do aluno e da secretaria
-├── services/     storage.js, que lê e grava os dados no navegador
+├── services/     storage.js (dados no navegador) e feriados.js (BrasilAPI)
 ├── styles/       CSS de cada tela e dos componentes
 └── utils/        validações, datas, busca, semelhança e testes
 public/           imagens e fontes

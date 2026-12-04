@@ -37,6 +37,27 @@ export function diasDesde(textoAAAAMMDD, ate = new Date()) {
   return Math.max(0, Math.round((fim - inicio) / UM_DIA))
 }
 
+export function anosDesde(textoAAAAMMDD, ate = new Date()) {
+  const inicio = dataLocal(textoAAAAMMDD).getFullYear()
+  const fim = ate.getFullYear()
+  const anos = []
+  for (let ano = Math.min(inicio, fim); ano <= fim; ano++) anos.push(ano)
+  return anos
+}
+
+export function diasLetivosDesde(textoAAAAMMDD, feriados = [], ate = new Date()) {
+  const folgas = new Set(feriados)
+  const total = diasDesde(textoAAAAMMDD, ate)
+  const dia = dataLocal(textoAAAAMMDD)
+  let letivos = 0
+  for (let passo = 1; passo <= total; passo++) {
+    dia.setDate(dia.getDate() + 1)
+    const fimDeSemana = dia.getDay() === 0 || dia.getDay() === 6
+    if (!fimDeSemana && !folgas.has(paraAAAAMMDD(dia))) letivos++
+  }
+  return letivos
+}
+
 export function tempoRelativo(textoAAAAMMDD, ate = new Date()) {
   const dias = diasDesde(textoAAAAMMDD, ate)
   if (dias === 0) return 'hoje'
