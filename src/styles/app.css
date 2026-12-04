@@ -592,8 +592,6 @@ button.lateral-sair {
   color: var(--cor-texto);
   background: var(--tom-verde-fundo);
   border: 1px solid var(--cor-destaque);
-  background: var(--verde-50);
-  border: 1px solid var(--verde-500);
   border-radius: var(--raio-md);
 }
 
