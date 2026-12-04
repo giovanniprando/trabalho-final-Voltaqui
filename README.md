@@ -128,8 +128,6 @@ src/
 └── utils/        validações, datas, formatação, semelhança, parecidos, ordenação, foto e testes
 
 public/fontes/    Inter e Montserrat salvas no projeto (sem Google Fonts)
-prototipo/        as telas feitas primeiro em HTML e CSS, antes do React
-docs/             relatório da revisão e registro das correções
 ```
 
 ### Como os dados ficam salvos
@@ -225,7 +223,7 @@ Próximo passo para uso real: um servidor com banco de dados e login de verdade 
 
 - **Branches:** `main` (versão estável), `develop` (integração) e branches de trabalho, por integrante ou por tarefa (por exemplo `giovanni` e `visual-achados`). Tudo entra na `develop` por Pull Request.
 - **Kanban:** GitHub Projects com as colunas A fazer, Em andamento, Em revisão e Concluído.
-- **Fluxo:** as telas do sistema foram feitas primeiro no Figma, depois em HTML e CSS (`prototipo/`) e por fim em React. A homepage foi desenhada direto em HTML e CSS.
+- **Fluxo:** as telas do sistema foram feitas primeiro no Figma, depois em HTML e CSS e por fim em React. A homepage foi desenhada direto em HTML e CSS.
 
 ## Equipe
 
