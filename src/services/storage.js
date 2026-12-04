@@ -209,6 +209,8 @@ export function recusarSolicitacao(id) {
 }
 
 export function marcarDevolvido(achadoId) {
+  const achado = listarAchados().find((a) => a.id === achadoId)
+  if (!achado || achado.status === STATUS_ACHADO.DEVOLVIDO) return null
   const aprovado = solicitacoesDoAchado(achadoId).some((s) => s.status === STATUS_SOLICITACAO.APROVADA)
   if (!aprovado) return null
   return atualizarAchado(achadoId, { status: STATUS_ACHADO.DEVOLVIDO, devolvidoEm: agora() })
@@ -238,7 +240,7 @@ export function limparSessao() {
 }
 
 export function lerUltimaLeitura(usuarioId) {
-  return ler(CHAVES.leituras, {})[usuarioId] ?? null
+  return ler(CHAVES.leituras, {})?.[usuarioId] ?? null
 }
 
 export function marcarNotificacoesLidas(usuarioId) {
@@ -246,11 +248,18 @@ export function marcarNotificacoesLidas(usuarioId) {
   gravar(CHAVES.leituras, { ...leituras, [usuarioId]: agora() })
 }
 
+// ---------- tema (claro ou escuro) ----------
+
+// Devolve 'claro', 'escuro' ou null (a pessoa ainda não escolheu).
 export function lerTema() {
   const tema = ler(CHAVES.tema, null)
   return tema === 'claro' || tema === 'escuro' ? tema : null
 }
 
 export function salvarTema(tema) {
-  gravar(CHAVES.tema, tema)
+  try {
+    gravar(CHAVES.tema, tema)
+  } catch {
+    // O tema continua aplicado nesta aba mesmo se não puder ser salvo.
+  }
 }

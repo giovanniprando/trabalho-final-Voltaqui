@@ -6,7 +6,7 @@ import { useDados } from '../../context/useDados'
 import { buscarCategoria } from '../../data/categorias'
 import { USUARIOS } from '../../data/usuarios'
 import { useTitulo } from '../../hooks/useTitulo'
-import { listarContas, STATUS_ACHADO } from '../../services/storage'
+import { listarContas, STATUS_ACHADO, STATUS_SOLICITACAO } from '../../services/storage'
 import { formatarNumero } from '../../utils/formatar'
 import { formatarData, formatarHora, protocoloDevolucao } from '../../utils/datas'
 
@@ -18,7 +18,8 @@ export default function Comprovante() {
   const solicitacao = solicitacoes.find((s) => s.id === id)
   const achado = solicitacao ? buscarAchado(solicitacao.achadoId) : null
 
-  if (!achado || achado.status !== STATUS_ACHADO.DEVOLVIDO) {
+  if (!achado || achado.status !== STATUS_ACHADO.DEVOLVIDO ||
+      solicitacao.status !== STATUS_SOLICITACAO.APROVADA) {
     return (
       <EstadoVazio icone="prancheta" titulo="Comprovante não encontrado"
                    texto="Ele só existe depois que o achado é marcado como devolvido.">

@@ -22,14 +22,6 @@ Na escola, o que se perde vai parar numa caixa na secretaria. Quem perdeu não s
 
 Cada achado recebe um número (Nº 0158) e uma etiqueta para imprimir e prender no objeto.
 
-| Aluno no celular | Painel da secretaria |
-|---|---|
-| ![Lista de achados no celular](docs/prints/depois/achados-390.png) | ![Painel da secretaria](docs/prints/depois/painel-1440.png) |
-
-| Etiqueta para imprimir | Comprovante de devolução |
-|---|---|
-| ![Etiqueta do achado](docs/prints/depois/etiqueta-1440.png) | ![Comprovante de devolução](docs/prints/depois/comprovante-1440.png) |
-
 ## Funcionalidades
 
 **Principais**
@@ -137,7 +129,7 @@ src/
 
 public/fontes/    Inter e Montserrat salvas no projeto (sem Google Fonts)
 prototipo/        as telas feitas primeiro em HTML e CSS, antes do React
-docs/             prints de antes e depois da revisão e o relatório da revisão
+docs/             relatório da revisão e registro das correções
 ```
 
 ### Como os dados ficam salvos
