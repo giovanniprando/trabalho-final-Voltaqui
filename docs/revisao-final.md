@@ -130,10 +130,3 @@ A tabela completa dos testes está no README. Os testes do navegador foram rodad
 7. **Foto real da caixa de achados e número contado** para a seção do problema na homepage. Sem número real, o texto ficou sem número.
 8. **Teste em celular de verdade** (login, busca, pedido e painel): falta fazer e marcar na tabela do README.
 9. **Grafia**: decidido "Voltaqui" nos textos; o logo continua desenhado como "voltAqui". Se quiserem outra coisa, avisar.
-
-## 5. Prints
-
-- Antes: `docs/prints/antes/` (17 páginas em 1440, 1024, 768 e 390 px)
-- Depois: `docs/prints/depois/` (as mesmas páginas e larguras)
-
-Mudança principal na homepage: `docs/prints/antes/home-1440.png` × `docs/prints/depois/home-1440.png`.
